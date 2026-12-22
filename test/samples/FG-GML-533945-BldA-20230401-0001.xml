@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dataset xsi:schemaLocation="http://fgd.gsi.go.jp/spec/2008/FGD_GMLSchema FGD_GMLSchema.xsd" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns="http://fgd.gsi.go.jp/spec/2008/FGD_GMLSchema" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="Dataset1">
+<gml:description>基盤地図情報メタデータ ID=fmdid:15-3101</gml:description>
+<gml:name>基盤地図情報ダウンロードデータ（GML版）</gml:name>
+<BldA gml:id="K1">
+<fid>fgoid:10-00100-11-6130-1</fid>
+<lfSpanFr gml:id="K2"><gml:timePosition>2023-04-01</gml:timePosition></lfSpanFr>
+<devDate gml:id="K3"><gml:timePosition>2023-03-31</gml:timePosition></devDate>
+<orgGILvl>2500</orgGILvl>
+<vis>表示</vis>
+<area>
+<gml:Surface gml:id="K4" srsName="fguuid:jgd2011.bl">
+<gml:patches><gml:PolygonPatch><gml:exterior><gml:Ring><gml:curveMember><gml:Curve gml:id="K5"><gml:segments><gml:LineStringSegment>
+<gml:posList>
+35.68 139.76 35.6805 139.76 35.6805 139.76049999999998 35.68 139.76049999999998 35.68 139.76
+</gml:posList>
+</gml:LineStringSegment></gml:segments></gml:Curve></gml:curveMember></gml:Ring></gml:exterior></gml:PolygonPatch></gml:patches>
+</gml:Surface>
+</area>
+<type>普通建物</type>
+</BldA>
+<BldA gml:id="K6">
+<fid>fgoid:10-00100-11-6130-2</fid>
+<lfSpanFr gml:id="K7"><gml:timePosition>2023-04-01</gml:timePosition></lfSpanFr>
+<devDate gml:id="K8"><gml:timePosition>2023-03-31</gml:timePosition></devDate>
+<orgGILvl>2500</orgGILvl>
+<vis>表示</vis>
+<area>
+<gml:Surface gml:id="K9" srsName="fguuid:jgd2011.bl">
+<gml:patches><gml:PolygonPatch><gml:exterior><gml:Ring><gml:curveMember><gml:Curve gml:id="K10"><gml:segments><gml:LineStringSegment>
+<gml:posList>
+35.681 139.761 35.6815 139.761 35.6815 139.76149999999998 35.681 139.76149999999998 35.681 139.761
+</gml:posList>
+</gml:LineStringSegment></gml:segments></gml:Curve></gml:curveMember></gml:Ring></gml:exterior></gml:PolygonPatch></gml:patches>
+</gml:Surface>
+</area>
+<type>堅ろう建物</type>
+</BldA>
+</Dataset>

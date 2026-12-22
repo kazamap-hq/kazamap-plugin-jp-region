@@ -1,0 +1,21 @@
+{
+    "sources": [
+        {
+            "fontstack": "Noto Sans CJK JP Regular",
+            "url": "https://github.com/kazamap-hq/kazamap-fonts/releases/download/noto_sans_cjk_jp-Sans2.004/noto_sans_cjk_jp-Sans2.004.zip",
+            "sha256": "08bf14b0ab87a2141123f178b3164827a5d35c744022488ae41cc5d314803fae",
+            "dir": "Noto Sans CJK JP Regular"
+        },
+        {
+            "fontstack": "Noto Sans CJK JP Bold",
+            "url": "https://github.com/kazamap-hq/kazamap-fonts/releases/download/noto_sans_cjk_jp-Sans2.004/noto_sans_cjk_jp-Sans2.004.zip",
+            "sha256": "08bf14b0ab87a2141123f178b3164827a5d35c744022488ae41cc5d314803fae",
+            "dir": "Noto Sans CJK JP Bold"
+        }
+    ],
+    "license": {
+        "id": "OFL-1.1",
+        "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/LICENSE",
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "jp",
+    "apiVersion": 1,
+    "version": "0.1.0",
+    "kind": "region",
+    "name": { "ja_JP": "日本", "en_US": "Japan" },
+    "bbox": [122, 20, 154, 46],
+    "license": "Apache-2.0",
+    "maintainers": [{ "name": "Tasuku Kazama", "github": "tasukaz" }],
+    "recommended": { "locale": "ja_JP", "basemap": "gsi_vector_dark", "font": "noto_sans_cjk_jp" }
+}

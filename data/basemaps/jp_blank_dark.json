@@ -1,0 +1,230 @@
+{
+  "version": 8,
+  "name": "日本の行政区画の白地図（ダーク）",
+  "glyphs": "https://gsi-cyberjapan.github.io/optimal_bvmap/glyphs/{fontstack}/{range}.pbf",
+  "sources": {
+    "kazamap": {
+      "type": "vector"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#14181c"
+      }
+    },
+    {
+      "id": "land",
+      "type": "fill",
+      "source": "kazamap",
+      "source-layer": "pref",
+      "paint": {
+        "fill-color": "#202226"
+      }
+    },
+    {
+      "id": "ward_line",
+      "type": "line",
+      "source": "kazamap",
+      "source-layer": "ward_boundary",
+      "minzoom": 9,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#5e5e5e",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0.5,
+          14,
+          1.2
+        ],
+        "line-dasharray": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": "municipality_line",
+      "type": "line",
+      "source": "kazamap",
+      "source-layer": "municipality",
+      "minzoom": 6,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#7c7c7c",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.4,
+          12,
+          1.2,
+          14,
+          1.5
+        ]
+      }
+    },
+    {
+      "id": "pref_line",
+      "type": "line",
+      "source": "kazamap",
+      "source-layer": "pref",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#9a9a9a",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          0.8,
+          5,
+          1,
+          8,
+          1.5,
+          12,
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "ward_label",
+      "type": "symbol",
+      "source": "kazamap",
+      "source-layer": "ward_label",
+      "minzoom": 11,
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "NotoSansJP-Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          10,
+          14,
+          12
+        ],
+        "text-max-width": 8,
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#949494",
+        "text-halo-color": "#202226",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "municipality_label",
+      "type": "symbol",
+      "source": "kazamap",
+      "source-layer": "municipality_label",
+      "minzoom": 9,
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "NotoSansJP-Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          10,
+          12,
+          12,
+          14,
+          13
+        ],
+        "text-max-width": 8,
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#a8a8a8",
+        "text-halo-color": "#202226",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "pref_label",
+      "type": "symbol",
+      "source": "kazamap",
+      "source-layer": "pref_label",
+      "minzoom": 4,
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "NotoSansJP-Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          10,
+          7,
+          13,
+          11,
+          15
+        ],
+        "text-max-width": 8,
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#c8c8c8",
+        "text-halo-color": "#202226",
+        "text-halo-width": 1.5
+      }
+    }
+  ]
+}

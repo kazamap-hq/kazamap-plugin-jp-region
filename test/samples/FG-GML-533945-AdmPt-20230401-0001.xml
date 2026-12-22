@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dataset xsi:schemaLocation="http://fgd.gsi.go.jp/spec/2008/FGD_GMLSchema FGD_GMLSchema.xsd" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns="http://fgd.gsi.go.jp/spec/2008/FGD_GMLSchema" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="Dataset1">
+<gml:description>基盤地図情報メタデータ ID=fmdid:15-3101</gml:description>
+<gml:name>基盤地図情報ダウンロードデータ（GML版）</gml:name>
+<AdmPt gml:id="K11">
+<fid>fgoid:10-00100-31-1</fid>
+<lfSpanFr gml:id="K12"><gml:timePosition>2023-04-01</gml:timePosition></lfSpanFr>
+<devDate gml:id="K13"><gml:timePosition>2023-03-31</gml:timePosition></devDate>
+<orgGILvl>2500</orgGILvl>
+<vis>表示</vis>
+<lfSpanTo/>
+<pos>
+<gml:Point gml:id="K14" srsName="fguuid:jgd2011.bl"><gml:pos>35.694 139.7535</gml:pos></gml:Point>
+</pos>
+<type>市区町村</type>
+<name>千代田区</name>
+<admCode>13101</admCode>
+</AdmPt>
+</Dataset>

@@ -1,0 +1,170 @@
+{
+    "normalizers": {
+        "jp.estat_value": {
+            "values": ["188465", "-", "X", "*", " X ", "x", "-5", "2.37806", "0", " ", ""]
+        }
+    },
+    "codeKeys": {
+        "jp.municipality": {
+            "values": ["131016", "13101", "131017", "1101", "011002", "11002", "13", "1", "48000", "１３１０１", "13101.0", "13-101", "abc", "1234567", "", null],
+            "columns": [
+                { "name": "市区町村コード", "values": ["131016", "011002", "472140"] },
+                { "name": "団体コード", "values": ["13101", "1100", "47214"] },
+                { "name": "name", "values": ["千代田区", "札幌市", "宮古島市"] }
+            ]
+        },
+        "jp.postal": {
+            "values": ["100-0001", "〒100-0001", "1000001", "０６００００１", "600001", "100-000", "abc", "", null],
+            "columns": [
+                { "name": "郵便番号", "values": ["100-0001", "060-0001", "900-0001"] },
+                { "name": "zip", "values": ["1000001", "0600001", "9000001"] },
+                { "name": "name", "values": ["東京", "札幌", "那覇"] }
+            ]
+        },
+        "jp.census2020_small_area": {
+            "values": ["312010010", "31201002001", "31201", "11010010", "1101002001", "1101", "481010010", "3120100", "３１２０１００１０", "312010010.0", "abc", "", null],
+            "columns": [
+                { "name": "KEY_CODE", "values": ["31201", "312010010", "31201002001"] },
+                { "name": "KEY_CODE", "values": ["31201", "31202"] },
+                { "name": "KEY_CODE", "values": ["53394511", "53394512"] },
+                { "name": "code", "values": ["312010010", "31201002001"] }
+            ]
+        }
+    },
+    "grids": {
+        "jp.mesh": {
+            "values": ["5339", "533945", "53394511", "533945111", "5339451111", "53394511111", "6841", "3036", "53394", "12345678901234", "abcd", ""],
+            "columns": [
+                { "name": "メッシュコード", "values": ["53394511", "53394512", "53394521"] },
+                { "name": "code", "values": ["1", "2", "3"] },
+                { "name": "KEY_CODE", "values": ["53394511", "53394512"] },
+                { "name": "KEY_CODE", "values": ["392725541", "392725542", "392725543"] },
+                { "name": "KEY_CODE", "values": ["47301", "473010010", "47301002001"] },
+                { "name": "KEY_CODE", "values": ["46304001001", "46304001002"] }
+            ]
+        }
+    },
+    "readers": {
+        "jp.fgd": [
+            { "file": "samples/FG-GML-533945-BldA-20230401-0001.xml" },
+            { "file": "samples/FG-GML-533945-AdmPt-20230401-0001.xml" }
+        ],
+        "jp.fgd_dem": [
+            { "file": "samples/FG-GML-5339-45-DEM5A-20161001.xml" }
+        ]
+    },
+    "scenarios": {
+        "jp.ksj.n03": {
+            "scopes": [{}, { "pref": ["13", "31"] }, { "pref": ["48"] }],
+            "files": [
+                { "format": "shapefile", "columns": ["N03_001", "N03_002", "N03_003", "N03_004", "N03_005", "N03_007", { "name": "geom", "geometry": true }] },
+                { "format": "csv", "columns": ["N03_001", "N03_004", "N03_007"] }
+            ],
+            "columns": [["N03_001", "N03_002", "N03_003", "N03_004", "N03_005", "N03_007"], ["n03_001", "n03_007", "other"]]
+        },
+        "jp.japanpost.ken_all": {
+            "scopes": [{}],
+            "files": [
+                { "format": "csv", "columns": ["column00", "column01", "column02", "column03", "column04", "column05", "column06", "column07", "column08", "column09", "column10", "column11", "column12", "column13", "column14"], "values": { "column02": "1000001" } },
+                { "format": "csv", "columns": ["column00", "column01", "column02", "column03", "column04", "column05", "column06", "column07", "column08", "column09", "column10", "column11", "column12", "column13", "column14"], "values": { "column02": "100-0001" } }
+            ]
+        },
+        "jp.abr.town": { "scopes": [{}, { "pref": ["31"] }] },
+        "jp.abr.block": { "scopes": [{}, { "pref": ["13"] }] },
+        "jp.abr.residence": { "scopes": [{ "pref": ["13", "31"] }] },
+        "jp.abr.parcel": { "scopes": [{ "city": ["312029"] }, { "city": ["312020"] }, {}, { "city": ["31202"] }] },
+        "jp.ksj.n02": { "scopes": [{}], "columns": [["N02_001", "N02_002", "N02_003", "N02_004", "N02_005", "N02_005c", "N02_005g"], ["N02_001", "N02_002", "N02_003", "N02_004"]] },
+        "jp.ksj.n02_station": { "scopes": [{}] },
+        "jp.ksj.p11": { "scopes": [{}, { "pref": ["13"] }], "columns": [["P11_001", "P11_002", "P11_003_01", "P11_003_02", "P11_004_01", "P11_005"]] },
+        "jp.ksj.n07": { "scopes": [{}, { "pref": ["01", "13"] }] },
+        "jp.ksj.s12": { "scopes": [{}] },
+        "jp.ksj.w09": { "scopes": [{}], "columns": [["W09_001", "W09_002", "W09_003", "W09_004"]] },
+        "jp.ksj.w05": { "scopes": [{}, { "pref": ["01", "13", "32", "36"] }] },
+        "jp.ksj.a09": { "scopes": [{}, { "pref": ["15", "31"] }, { "pref": ["23"] }], "columns": [["prefec_cd", "area_cd", "layer_no"]] },
+        "jp.ksj.a33": { "scopes": [{}, { "pref": ["13", "14"] }], "columns": [["A33_001", "A33_002", "A33_003", "A33_004", "A33_005", "A33_006", "A33_007", "A33_008"]] },
+        "jp.ksj.mesh1000r6": { "scopes": [{}, { "pref": ["13"] }] },
+        "jp.ksj.l01": { "scopes": [{}, { "pref": ["13"] }] },
+        "jp.ksj.l02": { "scopes": [{}, { "pref": ["13"] }] },
+        "jp.ksj.p29": { "scopes": [{}], "columns": [["P29_001", "P29_002", "P29_003", "P29_004", "P29_005", "P29_006", "P29_007", "P29_008", "P29_009"]] },
+        "jp.ksj.p04": { "scopes": [{}, { "pref": ["01", "47"] }], "columns": [["P04_001", "P04_002", "P04_003", "P04_004", "P04_005", "P04_006", "P04_007", "P04_008", "P04_009", "P04_010"]] },
+        "jp.ksj.p05": { "scopes": [{}, { "pref": ["13"] }], "columns": [["P05_001", "P05_002", "P05_003", "P05_004"]] },
+        "jp.ksj.a16": { "scopes": [{}, { "pref": ["13", "27"] }], "columns": [["A16_001", "A16_002", "A16_003", "A16_004", "A16_005", "A16_006", "A16_007", "A16_008", "A16_009", "A16_010", "A16_011", "A16_012", "A16_013", "A16_014"]] },
+        "jp.ksj.c28": { "scopes": [{}], "columns": [["C28_000", "C28_001", "C28_003", "C28_004", "C28_005", "C28_006", "C28_007", "C28_008", "C28_009", "C28_010", "C28_011", "C28_012", "C28_013", "C28_101", "C28_102", "C28_103", "C28_104"]] },
+        "jp.ksj.a31a_planned": { "scopes": [{}, { "area": ["83", "13"] }, { "area": ["26"] }], "columns": [["A31a_101", "A31a_102", "A31a_103", "A31a_104", "A31a_105"]] },
+        "jp.ksj.a31b_planned": { "scopes": [{}, { "mesh": ["5339", "3927"] }, { "mesh": ["4828"] }] },
+        "jp.ksj.a31a_max": { "scopes": [{}, { "area": ["81", "01"] }], "columns": [["A31a_201", "A31a_202", "A31a_203", "A31a_204", "A31a_205"]] },
+        "jp.ksj.a31b_max": { "scopes": [{}, { "mesh": ["5339", "4828"] }] },
+        "jp.ksj.a31a_duration": { "scopes": [{}, { "area": ["08", "01"] }], "columns": [["A31a_301", "A31a_302", "A31a_303", "A31a_304", "A31a_305"]] },
+        "jp.ksj.a31b_duration": { "scopes": [{}, { "mesh": ["5032"] }, { "mesh": ["4828"] }] },
+        "jp.ksj.a31a_house_collapse": { "scopes": [{}, { "area": ["13"] }], "columns": [["A31a_401", "A31a_402", "A31a_403", "A31a_404", "A31a_405"]] },
+        "jp.ksj.a31b_house_collapse": { "scopes": [{}, { "mesh": ["4932"] }, { "mesh": ["4828"] }] },
+        "jp.ksj.l03b": { "scopes": [{}, { "mesh": ["5339", "5538"] }, { "mesh": ["9999"] }], "columns": [["L03b_001", "L03b_002", "L03b_003"]] },
+        "jp.ksj.n13": { "scopes": [{}, { "mesh": ["5339"] }, { "mesh": ["3036"] }], "columns": [["N13_001", "N13_002", "N13_003", "N13_004", "N13_005", "N13_006", "N13_007", "N13_008"]] },
+        "jp.estat.census2020_small_area": {
+            "scopes": [{}, { "pref": ["31"] }, { "city": ["31201", "13421"] }, { "pref": ["13"], "city": ["31201"] }, { "city": ["3120"] }, { "pref": ["48"] }],
+            "files": [
+                { "format": "shapefile", "columns": ["KEY_CODE", "PREF", "CITY", "S_AREA", "S_NAME", "KIGO_E", { "name": "geom", "geometry": true }] },
+                { "format": "shapefile", "columns": ["KEY_CODE", "MESH1_ID", "MESH2_ID", { "name": "geom", "geometry": true }] }
+            ]
+        },
+        "jp.estat.census2020_population": { "scopes": [{}, { "pref": ["31"] }, { "city": ["31201", "13421"] }, { "pref": ["13"], "city": ["31201"] }, { "city": ["3120"] }, { "pref": ["48"] }] },
+        "jp.estat.census2020_age": { "scopes": [{}, { "pref": ["31"] }, { "city": ["31201", "13421"] }, { "pref": ["13"], "city": ["31201"] }, { "city": ["3120"] }, { "pref": ["48"] }] },
+        "jp.estat.census2020_household_size": { "scopes": [{}, { "pref": ["31"] }, { "city": ["31201", "13421"] }, { "pref": ["13"], "city": ["31201"] }, { "city": ["3120"] }, { "pref": ["48"] }] },
+        "jp.estat.census2020_family_type": { "scopes": [{}, { "pref": ["31"] }, { "city": ["31201", "13421"] }, { "pref": ["13"], "city": ["31201"] }, { "city": ["3120"] }, { "pref": ["48"] }] },
+        "jp.estat.census2020_tenure": { "scopes": [{}, { "pref": ["31"] }, { "city": ["31201", "13421"] }, { "pref": ["13"], "city": ["31201"] }, { "city": ["3120"] }, { "pref": ["48"] }] },
+        "jp.estat.census2020_building_type": { "scopes": [{}, { "pref": ["31"] }, { "city": ["31201", "13421"] }, { "pref": ["13"], "city": ["31201"] }, { "city": ["3120"] }, { "pref": ["48"] }] },
+        "jp.jma.forecast_regions": { "scopes": [{}, { "pref": ["13"] }] },
+        "jp.jma.forecast_prefectures": { "scopes": [{}] },
+        "jp.jma.forecast_primary_subdivisions": { "scopes": [{}] },
+        "jp.jma.forecast_municipality_groups": { "scopes": [{}] },
+        "jp.jma.municipalities_weather": { "scopes": [{}] },
+        "jp.jma.municipalities_landslide": { "scopes": [{}] },
+        "jp.jma.municipalities_river": { "scopes": [{}] },
+        "jp.jma.municipalities_risk": { "scopes": [{}] },
+        "jp.jma.municipalities_quake": { "scopes": [{}] },
+        "jp.jma.municipalities_volcano": { "scopes": [{}] },
+        "jp.jma.marine_regions": { "scopes": [{}] },
+        "jp.jma.eew_regions": { "scopes": [{}] },
+        "jp.jma.eew_prefectures": { "scopes": [{}] },
+        "jp.jma.earthquake_prefectures": { "scopes": [{}] },
+        "jp.jma.earthquake_subdivisions": { "scopes": [{}] },
+        "jp.jma.tsunami_regions": { "scopes": [{}] },
+        "jp.gsi.fgd_basic": {},
+        "jp.gsi.fgd_dem": {},
+        "jp.maff.fude": {},
+        "jp.gsi.hinanbasho": {},
+        "jp.gsi.globalmap": {},
+        "jp.gsi.sakuzu": {},
+        "jp.gic.moj_chizu": {},
+        "jp.gic.forest_plan": {},
+        "jp.gic.plateau_related": {},
+        "jp.gic.plateau_bldg": {},
+        "jp.env.vegetation": {},
+        "jp.bodik.ckan": {}
+    },
+    "geocoders": {
+        "jp.abr": {
+            "dictionary": "samples/abr_town.csv",
+            "addresses": [
+                "鳥取市面影1-2-3",
+                "鳥取県鳥取市面影一丁目２番３号",
+                "鳥取市面影1丁目2番99号",
+                "鳥取市面影",
+                "米子市大字青木123番地",
+                "米子市青木123番地4-5",
+                "米子市彦名町字中組45",
+                "鳥取市旧町5",
+                "鳥取市高島3",
+                "鳥取県",
+                "府中市宮西町",
+                "東京都府中市宮西町1-1",
+                "大阪市北区梅田1"
+            ],
+            "columns": [
+                { "name": "住所", "values": ["鳥取市面影1-2-3", "米子市青木123"] },
+                { "name": "所在地", "values": ["千代田区丸の内1-9-1", "中央区銀座4-6-16"] },
+                { "name": "name", "values": ["Tokyo", "Osaka"] }
+            ]
+        }
+    }
+}

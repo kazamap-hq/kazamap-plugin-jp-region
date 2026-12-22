@@ -1,0 +1,33 @@
+kazamap region pack: jp
+Copyright 2026 The kazamap Authors
+
+This pack is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The data file data/masters/jp_area.jsonl (the region master jp.area) is derived
+from the following sources and is distributed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/):
+
+- 「統計LOD」（総務省統計局） https://data.e-stat.go.jp/lod/
+  Standard Area Codes (names, parents and periods of validity)
+- 「国土数値情報（行政区域データ）」（国土交通省） https://nlftp.mlit.go.jp/ksj/
+  N03, 2026-01-01 and 2023-01-01 editions (simplified boundaries, bounding boxes
+  and representative points)
+
+「統計LOD」（総務省統計局）、「国土数値情報（行政区域データ）」（国土交通省）を加工して作成
+The boundaries were cleaned (ST_CoverageClean) and simplified (about 100 m,
+ST_CoverageSimplify 0.001 degrees); islands smaller than 1 ha were dropped.
+They are not the original data. The build script is tools/masters/build.mts.
+
+The style files data/styles/gsi_vector_pale.json, data/styles/gsi_vector_dark.json,
+data/styles/gsi_vector_blank.json and data/styles/gsi_vector_blank_dark.json are derived from the standard style
+(style/std.json) of the GSI optimized vector tiles
+(https://github.com/gsi-cyberjapan/optimal_bvmap, a trial release) and are used under the
+GSI Content Terms of Use (https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html).
+The tiles they draw are not included in this pack.
+
+「国土地理院最適化ベクトルタイル」（国土地理院）のスタイル（std.json）を加工して作成
+Layers were filtered and recolored; the build script is tools/styles/build.mts.
+
+The data file data/styles/ne_50m_land.geojson is derived from Natural Earth
+(https://www.naturalearthdata.com/, public domain), 1:50m land, with properties dropped
+and coordinates rounded to 3 decimal places.
