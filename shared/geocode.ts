@@ -78,14 +78,16 @@ export const KanjiToNumber = (s: string): number | null => {
     return total + (current ?? 0)
 }
 
-/** Kanji numerals become digits only before chome, ban, go or jiwari (kanji in place names such as Mita and Tokamachi are kept; "Ichibancho" becomes "1bancho" on both sides). */
-const KANJI_NUMBER_RE = /([〇零一二三四五六七八九十百千]+)(丁目|番|号|地割)/gu
+/** Kanji numerals become digits only before chome, ban, go or jiwari (kanji in place names such as Mita and Tokamachi are kept; "Ichibancho" becomes "1bancho" on both sides).
+ * The unit is optional so that a run without one is matched once and left as is (a required unit retries from every character of a long run). */
+const KANJI_NUMBER_RE = /([〇零一二三四五六七八九十百千]+)(丁目|番|号|地割)?/gu
 
 /** Form for comparing address and dictionary names. */
 export const AddressKey = (s: string): string => normalizeHyphen(s.normalize("NFKC"))
     .replace(/[\s　]+/gu, "")
     .replace(VARIANT_RE, c => VARIANTS[c])
-    .replace(KANJI_NUMBER_RE, (m, n: string, unit: string) => {
+    .replace(KANJI_NUMBER_RE, (m, n: string, unit: string | undefined) => {
+        if (unit === undefined) { return m }
         const v = KanjiToNumber(n)
         return v === null ? m : `${v}${unit}`
     })

@@ -154,7 +154,7 @@ export const LooksLikePostalCodeColumn = (name: string, values: (string | null)[
     const n = nameOf(name)
     const keys = filled.filter(v => NormalizePostalCode(v) !== null).length
     if (POSTAL_NAME_HINTS.some(h => n.includes(h)) && keys >= filled.length * KEY_RATIO_MIN) { return true }
-    const hyphenated = filled.filter(v => /^\s*〒?\s*[0-9０-９]{3}[-－−ー‐][0-9０-９]{4}\s*$/.test(v)).length
+    const hyphenated = filled.filter(v => /^\s*(?:〒\s*)?[0-9０-９]{3}[-－−ー‐][0-9０-９]{4}\s*$/.test(v)).length
     return hyphenated >= filled.length * KEY_RATIO_MIN
 }
 
