@@ -378,7 +378,7 @@ const JP_PLATEAU_GUIDE: ScenarioDef = {
         url: PLATEAU_PORTAL,
         steps: [
             PLATEAU_OPEN_DATASET,
-            ja("「データとリソース」で、いちばん新しい版の「関連データセット（v○）」の「ダウンロード」を押す"),
+            ja("「データとリソース」で、いちばん新しいバージョンの「関連データセット（v○）」の「ダウンロード」を押す"),
         ],
         file: ja("ダウンロードした zip（14382_hakone-machi_2020_related.zip など）をそのまま取り込みます。中は種類ごとの GeoJSON（…_shelter.geojson・…_park.geojson・…_emergency_route.geojson など）で、1 つを選ぶか、「一覧から選んで取り込む」で種類ごとのテーブルにできます"),
         notes: [
@@ -403,7 +403,7 @@ const JP_PLATEAU_BLDG_GUIDE: ScenarioDef = {
         url: PLATEAU_PORTAL,
         steps: [
             PLATEAU_OPEN_DATASET,
-            ja("「データとリソース」で、いちばん新しい版の「CityGML（v○）」の「ダウンロード」を押す（都市によって数百 MB〜数 GB）"),
+            ja("「データとリソース」で、いちばん新しいバージョンの「CityGML（v○）」の「ダウンロード」を押す（都市によって数百 MB〜数 GB）"),
             ja("ダウンロードした zip を展開する。建物は udx/bldg/ の中の .gml"),
             ja(`PLATEAU GIS Converter（${PLATEAU_GIS_CONVERTER} 。無料・MIT ライセンス）を入れて開き、「入力」の「フォルダ選択」で udx/bldg を選ぶ`),
             ja("「設定」の「ファイル形式」を「GeoJSON」にし、「出力の詳細設定」の「出力LODの選択」を「最小LOD」にする"),

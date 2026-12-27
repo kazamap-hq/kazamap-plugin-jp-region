@@ -82,8 +82,8 @@ export const KSJ_COLUMNS = {
     n03: {
         columns: [
             { source: "N03_001", name: "prefecture_name", label: "都道府県名" },
-            { source: "N03_002", name: "subprefecture_name", label: "北海道の振興局名（古い版は支庁・振興局名）" },
-            { source: "N03_003", name: "county_name", label: "郡名（古い版は郡・政令都市名）" },
+            { source: "N03_002", name: "subprefecture_name", label: "北海道の振興局名（古いバージョンは支庁・振興局名）" },
+            { source: "N03_003", name: "county_name", label: "郡名（古いバージョンは郡・政令都市名）" },
             { source: "N03_004", name: "municipality_name", label: "市区町村名" },
             { source: "N03_005", name: "ward_name", label: "政令指定都市の行政区名" },
             { source: "N03_007", name: "municipality_code", label: "全国地方公共団体コード", code: true },
