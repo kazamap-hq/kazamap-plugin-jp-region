@@ -136,6 +136,12 @@ const pack: RegionPack = {
             tone: "dark",
             style: "data/basemaps/jp_blank_dark.json",
         }],
+        // Built from the master and source boundaries above. Make a new release when they or the layers change (otherwise it is marked out of date once installed)
+        prebuilt: {
+            url: "https://github.com/kazamap-hq/kazamap-basemaps/releases/download/2026-12-27/jp_blank.json",
+            sha256: "33c5aeeb9ca0d701e72e92ebfd86ce1513789a4b04087c05fa5d88a4f4b8cde8",
+            bytes: 77935223,
+        },
     }],
 }
 
