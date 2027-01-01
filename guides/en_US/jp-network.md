@@ -22,9 +22,10 @@ You can limit the basemaps in use under "Countries/regions and map" in System se
 | e-Stat | `www.e-stat.go.jp` |
 | Japan Meteorological Agency | `www.data.jma.go.jp` |
 | Japan Post (postal codes) | `www.post.japanpost.jp` |
+| The ready-made blank map (a release of [kazamap-basemaps](https://github.com/kazamap-hq/kazamap-basemaps)) | `github.com`, `release-assets.githubusercontent.com`, `objects.githubusercontent.com` |
 
 Fetching stops with `import.scenario_fetch: false` (core guide §3.1).
 
 ## 3. Closed networks
 
-On a network closed to the internet (for example LGWAN for Japanese local governments), follow §6 of the core guide: import public data by handing over the files, and build the towns for the search box from files ([Searching for places in Japan](jp-search.md) §4).
+On a network closed to the internet (for example LGWAN for Japanese local governments), follow §6 of the core guide: import public data by handing over the files, add the blank map from its two ready-made files, and build the towns for the search box from files ([Searching for places in Japan](jp-search.md) §4).
